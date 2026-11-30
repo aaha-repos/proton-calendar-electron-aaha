@@ -36,7 +36,7 @@ For installations predating the rename from `proton-calendar-aaha`, the old prof
 
 ## Build and run from source
 
-Developers need Node **24.21.0**, npm **11.19.0**, ImageMagick, Minisign, util-linux (`unshare`), `rpmbuild` (Fedora packages `rpm-build` and `libxcrypt-compat`), `flatpak` and `flatpak-builder`. Runtime pins remain Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. See [DEPENDENCIES.md](DEPENDENCIES.md) for remaining build dependency advisories.
+Developers need Node **24.22.3**, npm **11.19.1**, ImageMagick, Minisign, util-linux (`unshare`), `rpmbuild` (Fedora packages `rpm-build` and `libxcrypt-compat`), `flatpak` and `flatpak-builder`. Runtime pins remain Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. See [DEPENDENCIES.md](DEPENDENCIES.md) for remaining build dependency advisories.
 
 Configure a user Flathub remote and the pinned Flatpak build dependencies:
 

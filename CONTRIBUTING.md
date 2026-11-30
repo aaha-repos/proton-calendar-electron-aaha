@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node **24.21.0** and npm **11.19.0**. Preserve Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. Install ImageMagick, Minisign, util-linux, `rpmbuild` (Fedora `rpm-build`), `flatpak` and `flatpak-builder`. Configure the user Flathub remote with Freedesktop Platform/SDK and Electron2.BaseApp **26.08** as shown in README.md.
+Use Node **24.22.3** and npm **11.19.1**. Preserve Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. Install ImageMagick, Minisign, util-linux, `rpmbuild` (Fedora `rpm-build`), `flatpak` and `flatpak-builder`. Configure the user Flathub remote with Freedesktop Platform/SDK and Electron2.BaseApp **26.08** as shown in README.md.
 
 Run `npm run check`, `npm test`, `npm audit --audit-level=high` and `bash build.sh`. Build RPM, Flatpak and AppImage from the same source and shared hardened payload. Review Proton authentication, calendar import/export, invitation links, clipboard, notifications, privacy claims and KDE identity with a disposable account.
 
