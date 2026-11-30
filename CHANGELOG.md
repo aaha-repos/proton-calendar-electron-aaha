@@ -1,6 +1,12 @@
 # Changelog
 
-Last Updated: 2026-11-03
+Last Updated: 2026-11-29
+
+## Unreleased — 2026-11-29
+
+- Refreshed the source build pins to Node 24.22.3 / npm 11.19.1, Electron 45.5.0 and electron-builder 26.18.1; retained @electron/fuses 2.1.3 and Flatpak Platform/SDK/BaseApp 26.08.
+- Selected the compatible fast-uri 3.1.9 lockfile update. The current npm audit has no high or critical findings; six moderate affected-package entries remain from one minimatch advisory in the build dependency tree.
+- Added a Fedora 45 CI check to build and install the RPM and inspect its dependencies, launcher, desktop entry and payload modes. Signed-in service behavior and KDE Wayland session acceptance for the updated runtime remain pending.
 
 ## v2.1.0 — 2026-11-03
 

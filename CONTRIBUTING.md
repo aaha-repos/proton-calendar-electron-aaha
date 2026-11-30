@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node **24.22.3** and npm **11.19.1**. Preserve Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. Install ImageMagick, Minisign, util-linux, `rpmbuild` (Fedora `rpm-build`), `flatpak` and `flatpak-builder`. Configure the user Flathub remote with Freedesktop Platform/SDK and Electron2.BaseApp **26.08** as shown in README.md.
+Use Node **24.22.3** and npm **11.19.1**. Preserve Electron **45.5.0**, electron-builder **26.18.1** and @electron/fuses **2.1.3**. Install ImageMagick, Minisign, util-linux, `rpmbuild` (Fedora `rpm-build` and `libxcrypt-compat`), `flatpak` and `flatpak-builder`. Configure the user Flathub remote with Freedesktop Platform/SDK and Electron2.BaseApp **26.08** as shown in README.md.
 
 Run `npm run check`, `npm test`, `npm audit --audit-level=high` and `bash build.sh`. Build RPM, Flatpak and AppImage from the same source and shared hardened payload. Review Proton authentication, calendar import/export, invitation links, clipboard, notifications, privacy claims and KDE identity with a disposable account.
 
@@ -10,4 +10,4 @@ Verify the namespace sandbox in development, RPM, installed AppImage and direct 
 
 Production releases require the app-owned Minisign key and protected `release` environment. Preserve the exact AppImage manifest contract (AppImage + BUILDINFO.json), the package manifest contract (RPM + Flatpak + the same BUILDINFO.json), and both signatures. All eight expected release assets must verify before publication, including missing/duplicate/tampered/wrong-key failure cases. Do not substitute native OpenPGP package signing for Minisign or add an application update remote without an explicit scope change. Preserve historical tags/assets.
 
-Record unfinished live acceptance checks in VALIDATION.md rather than claiming them passed. Existing signed-in service and KDE Wayland acceptance gaps remain pending until supported by recorded evidence.
+Record unfinished live acceptance checks in VALIDATION.md rather than claiming them passed. The Fedora 45 RPM CI workflow is configured to check installation, dependencies and package structure, but it does not exercise a KDE Wayland desktop or a signed-in Proton session. Those acceptance checks remain pending until supported by recorded evidence for the updated runtime.
