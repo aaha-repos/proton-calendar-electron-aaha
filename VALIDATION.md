@@ -1,3 +1,11 @@
+# Calendar v2.1.1 release preparation — 2026-12-01
+
+The owner approved Proton and KDE testing as successful for this release on December 1. This is an owner release acceptance; detailed results for individual service and desktop flows were not supplied to this source record. The instrumented local smoke checks below establish only their stated outcomes.
+
+The proposed build-tool pins advance to Node **24.23.0** / npm **11.21.3** after the November 29 validation. Their official Linux x64 archive checksum passed. A clean `npm ci`, both configuration checks, all **53 tests** and `npm audit --audit-level=high` passed under that toolchain; the audit retains six moderate build-tree entries and no high or critical entries. The v2.1.1 AppImage built locally with the expected version, canonical repository metadata, hardened fuses and no setuid helper. Ubuntu and Fedora 45 CI must still pass before tagging.
+
+---
+
 # Calendar dependency refresh validation — 2026-11-29
 
 This section records checks of the **unreleased source update**. Published v2.1.0 packages retain their original Electron 44 runtime; the November 3 candidate record begins below.

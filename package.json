@@ -1,17 +1,17 @@
 {
   "name": "proton-calendar-electron-aaha",
   "productName": "proton-calendar-electron-aaha",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "templateVersion": "3.0.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adamnold/proton-calendar-electron-aaha.git"
+    "url": "https://github.com/aaha-repos/proton-calendar-electron-aaha.git"
   },
   "engines": {
-    "node": "24.22.3",
-    "npm": "11.19.1"
+    "node": "24.23.0",
+    "npm": "11.21.3"
   },
-  "packageManager": "npm@11.19.1",
+  "packageManager": "npm@11.21.3",
   "description": "Proton Calendar (Electron Wrapped) by adamsagents.com",
   "main": "src/main.js",
   "author": "Adam And His Agents (AAHA)",
