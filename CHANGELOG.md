@@ -1,6 +1,13 @@
 # Changelog
 
-Last Updated: 2026-11-03
+Last Updated: 2026-12-01
+
+## v2.1.1 — 2026-12-01
+
+- Refreshed the source build pins to Node 24.23.0 / npm 11.21.3, Electron 45.5.0 and electron-builder 26.18.1; retained @electron/fuses 2.1.3 and Flatpak Platform/SDK/BaseApp 26.08.
+- Selected the compatible fast-uri 3.1.9 lockfile update. The release candidate's npm audit has no high or critical findings; six moderate affected-package entries remain from one minimatch advisory in the build dependency tree.
+- Added a Fedora 45 CI check to build and install the RPM and inspect its dependencies, launcher, desktop entry and payload modes.
+- Updated repository metadata and release links to the canonical `aaha-repos` location. On December 1, the owner accepted Proton and KDE testing as successful for release; the detailed manual observations were not supplied to this source record.
 
 ## v2.1.0 — 2026-11-03
 

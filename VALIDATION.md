@@ -1,3 +1,34 @@
+# Calendar v2.1.1 release preparation — 2026-12-01
+
+The owner approved Proton and KDE testing as successful for this release on December 1. This is an owner release acceptance; detailed results for individual service and desktop flows were not supplied to this source record. The instrumented local smoke checks below establish only their stated outcomes.
+
+The proposed build-tool pins advance to Node **24.23.0** / npm **11.21.3** after the November 29 validation. Their official Linux x64 archive checksum passed. A clean `npm ci`, both configuration checks, all **53 tests** and `npm audit --audit-level=high` passed under that toolchain; the audit retains six moderate build-tree entries and no high or critical entries. The v2.1.1 AppImage built locally with the expected version, canonical repository metadata, hardened fuses and no setuid helper. Ubuntu and Fedora 45 CI must still pass before tagging.
+
+---
+
+# Calendar dependency refresh validation — 2026-11-29
+
+This section records checks of the **unreleased source update**. Published v2.1.0 packages retain their original Electron 44 runtime; the November 3 candidate record begins below.
+
+## Updated toolchain and packages
+
+- Exact Node **24.22.3** / bundled npm **11.19.1** pins now permit `npm ci` with `engine-strict=true`; the previous exact pins failed `EBADENGINE` on this host. `npm run check` passed and all **53 current tests** passed with a temporary Minisign 0.12 binary on `PATH`.
+- Electron **44.11.6** was tested as an intermediate supported-line update, then Electron **45.5.0** was selected. The downloaded Electron 45 runtime reported Chromium **156.0.8078.109** and Node **24.22.3**. electron-builder is **26.18.1**, @electron/fuses remains **2.1.3**, and the lockfile selects fast-uri **3.1.9**.
+- `npm audit --audit-level=high` passed with **0 high/critical and 6 moderate affected-package entries** from one minimatch build-dependency advisory. `npm audit --omit=dev` reported **0** entries, but Electron itself is a shipped binary despite its npm `devDependency` declaration. The packaged ASAR contained no `node_modules` tree. See [DEPENDENCIES.md](DEPENDENCIES.md) for the remaining advisory.
+- Direct Electron 45 packaging produced x86_64 AppImage and RPM candidates. RPM metadata reported the expected name, version, architecture and runtime dependencies; its launcher and native binary were executable, the desktop entry was present, and the setuid `chrome-sandbox` helper was absent. Both the unpacked binary and an extracted AppImage binary had `RunAsNode`, Node options and Node CLI inspection disabled and ASAR-only loading enabled.
+- The complete non-publishing `bash build.sh` passed using temporary, user-local Fedora packaging tools and isolated Flatpak **26.08** refs. It produced one x86_64 RPM, Flatpak bundle and AppImage. `BUILDINFO.json` recorded the observed tool and runtime versions and exact Flatpak ref commits; both checksum manifests and `scripts/verify-packages.js --local-build` passed. This local build recorded a dirty working tree and no tag, so its artifacts are validation candidates rather than release assets. No host packaging packages were installed for this check.
+
+## Fedora and desktop acceptance
+
+- The new Fedora **45** workflow passed `actionlint` 1.7.12 and shell/YAML checks. It is configured to install the built RPM with DNF and verify dependencies, files, launcher, desktop entry and payload modes. Its GitHub Actions run has not yet occurred; local Podman was blocked by the current user-namespace setup.
+- A separate disposable Fedora **45** installroot resolved 203 packages from official Fedora repositories and installed the candidate RPM. Its first empty-root transaction hit an RPM SELinux plugin restriction in the user namespace during the Fedora `setup` package's `%sysusers` scriptlet. After bootstrapping signed Fedora `setup`/`systemd-standalone-sysusers` packages there with RPM plugins disabled, DNF reinstalled the actual candidate RPM successfully. `dnf check --dependencies`, `rpm -V`, launcher symlink, desktop entry and payload mode checks passed. This did not install the app on the host system or exercise its GUI.
+- A direct native launcher using a fresh temporary profile remained running for a 20-second KDE Wayland smoke interval. KWin matched a window titled `proton-calendar-electron-aaha`. A live renderer had a nested PID namespace, `NoNewPrivs=1`, seccomp mode 2 and one seccomp filter, while its browser process had no seccomp filter. The log contained a Chromium Wayland/Vulkan compatibility warning. This check did not establish hosted login or account session continuity.
+- The generated Flatpak bundle installed into an isolated user installation. Its identity was `com.adamandhisagents.protoncalendarelectronaaha` on x86_64 with Freedesktop Platform/SDK **26.08**; permissions were limited to network/IPC, Wayland/fallback X11, audio, graphics and Downloads. The installed binary preserved the four inspected fuse settings and had no setuid helper. The Flatpak registered a KWin window; a live renderer had `NoNewPrivs=1`, seccomp mode 2, two filters and a nested PID namespace, compared with one filter in the browser process. The log also showed missing system-bus and Wayland/Vulkan warnings in this environment. Interactive service behavior was not exercised; the fresh anonymous app profile created by this smoke was removed afterward.
+- Direct AppImage mounting was blocked by this environment's FUSE mount permissions. The same image extracted and launched with `APPIMAGE_EXTRACT_AND_RUN=1`, remaining active for a 12-second smoke interval. Its extracted binary retained the inspected fuses; this is not evidence that direct FUSE mounting works on another host.
+- A disposable Proton account is still needed for authentication, profile continuity, invitation links, import/export, clipboard and notification acceptance. KDE panel identity, portal dialogs and external-link handling also need interactive desktop checks. No release assets were signed or published for this source update.
+
+---
+
 # Calendar 2.1.0 candidate validation — 2026-11-03
 
 This records candidate-build evidence, not a claim that every desktop or signed-in acceptance check passed. The 2.0.0 record below is retained as historical evidence.

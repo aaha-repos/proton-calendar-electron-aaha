@@ -1,0 +1,81 @@
+name: Fedora 45 RPM validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-rpm:
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build and inspection tools
+        run: dnf install -y bash ca-certificates coreutils curl desktop-file-utils findutils git ImageMagick libxcrypt-compat rpm-build tar xz
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js 24.23.0
+        run: |
+          set -euo pipefail
+          archive=node-v24.23.0-linux-x64.tar.xz
+          curl -fsSLo "$archive" "https://nodejs.org/dist/v24.23.0/$archive"
+          # https://nodejs.org/en/blog/release/v24.23.0 (signed SHASUMS)
+          printf '%s  %s\n' '2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369' "$archive" | sha256sum -c -
+          mkdir -p /opt/node
+          tar -xJf "$archive" -C /opt/node --strip-components=1
+          echo /opt/node/bin >> "$GITHUB_PATH"
+
+      - name: Build RPM
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v24.23.0
+          test "$(npm --version)" = 11.21.3
+          npm ci
+          npm run icons
+          ./node_modules/.bin/electron-builder --linux rpm --x64 --publish never
+
+      - name: Install and inspect RPM on Fedora 45
+        run: |
+          set -euo pipefail
+          mapfile -t rpms < <(find dist -maxdepth 1 -type f -name '*.rpm' -print)
+          test "${#rpms[@]}" -eq 1
+          rpm_file="${rpms[0]}"
+          package="$(rpm -qp --queryformat '%{NAME}' "$rpm_file")"
+          version="$(node -p "require('./package.json').version")"
+          test "$package" = proton-calendar-electron-aaha
+          test "$(rpm -qp --queryformat '%{VERSION}' "$rpm_file")" = "$version"
+          test "$(rpm -qp --queryformat '%{ARCH}' "$rpm_file")" = x86_64
+          rpm -qp --requires "$rpm_file"
+          dnf install -y "$rpm_file"
+          dnf check --dependencies
+          rpm -V "$package"
+
+          executable=proton-calendar-electron-aaha
+          app_dir="/opt/$executable"
+          launcher="$app_dir/$executable"
+          desktop=/usr/share/applications/com.adamandhisagents.protoncalendarelectronaaha.desktop
+          test -L "/usr/bin/$executable"
+          test "$(readlink -- "/usr/bin/$executable")" = "$launcher"
+          test -f "$launcher" && test -x "$launcher"
+          test -f "$launcher.bin" && test -x "$launcher.bin"
+          test "$(head -n 1 "$launcher")" = '#!/usr/bin/env bash'
+          test "$(stat -c '%a' "$launcher")" = 755
+          test -f "$desktop"
+          test "$(stat -c '%a' "$desktop")" = 644
+          grep -Eq '^Exec=.*proton-calendar-electron-aaha' "$desktop"
+          desktop-file-validate "$desktop"
+          test ! -e "$app_dir/chrome-sandbox" && test ! -L "$app_dir/chrome-sandbox"
+
+          bad_modes="$(find "$app_dir" \( -type f -o -type d \) \( -perm /022 -o -perm /7000 \) -print -quit)"
+          test -z "$bad_modes" || { echo "Unsafe RPM payload mode: $bad_modes" >&2; exit 1; }

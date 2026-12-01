@@ -1,16 +1,16 @@
 # proton-calendar-electron-aaha
 
-Proton Calendar (Electron Wrapped) by adamsagents.com. Version **2.1.0** provides Linux **x86_64** downloads:
+Proton Calendar (Electron Wrapped) by adamsagents.com. The version **2.1.1** Linux **x86_64** downloads below become available when the signed release is published:
 
 | System | Download | Install from the download directory |
 | --- | --- | --- |
-| Fedora KDE — recommended | [RPM](https://github.com/adamnold/proton-calendar-electron-aaha/releases/download/v2.1.0/proton-calendar-electron-aaha-v2.1.0-x86_64.rpm) | `sudo dnf install ./proton-calendar-electron-aaha-*.rpm` |
-| Other Linux distributions with Flatpak | [Flatpak bundle](https://github.com/adamnold/proton-calendar-electron-aaha/releases/download/v2.1.0/proton-calendar-electron-aaha-v2.1.0-x86_64.flatpak) | `flatpak install --user ./proton-calendar-electron-aaha-*.flatpak` |
-| Portable alternative | [AppImage](https://github.com/adamnold/proton-calendar-electron-aaha/releases/download/v2.1.0/proton-calendar-electron-aaha-v2.1.0-x86_64.AppImage) | Make executable and launch |
+| Fedora KDE — recommended | [RPM](https://github.com/aaha-repos/proton-calendar-electron-aaha/releases/download/v2.1.1/proton-calendar-electron-aaha-v2.1.1-x86_64.rpm) | `sudo dnf install ./proton-calendar-electron-aaha-*.rpm` |
+| Other Linux distributions with Flatpak | [Flatpak bundle](https://github.com/aaha-repos/proton-calendar-electron-aaha/releases/download/v2.1.1/proton-calendar-electron-aaha-v2.1.1-x86_64.flatpak) | `flatpak install --user ./proton-calendar-electron-aaha-*.flatpak` |
+| Portable alternative | [AppImage](https://github.com/aaha-repos/proton-calendar-electron-aaha/releases/download/v2.1.1/proton-calendar-electron-aaha-v2.1.1-x86_64.AppImage) | Make executable and launch |
 
 Choose one format and keep only the intended package in the download directory when using these wildcards. RPM and Flatpak installation need no source checkout, Node.js, npm or project installer. Install Flatpak itself through your distribution if needed. The bundle may ask to add Flathub as a **runtime** source and download dependencies; it does not configure an application update remote. There is no automatic updater, DNF repository or Flathub application listing. Download each new release manually.
 
-[Authenticate the release with Minisign](SIGNING.md) before installation. RPM and Flatpak have no embedded OpenPGP package signatures; their publisher authentication comes from the signed release checksum manifest. See the [v2.1.0 release](https://github.com/adamnold/proton-calendar-electron-aaha/releases/tag/v2.1.0) for all integrity files.
+[Authenticate the release with Minisign](SIGNING.md) before installation. RPM and Flatpak have no embedded OpenPGP package signatures; their publisher authentication comes from the signed release checksum manifest. The [v2.1.1 release](https://github.com/aaha-repos/proton-calendar-electron-aaha/releases/tag/v2.1.1) provides all integrity files once published.
 
 The repository, executable, desktop entry name and window title are `proton-calendar-electron-aaha`. The window loads Proton's live Calendar web application; wrapper and web application versions advance independently. This project is unaffiliated with Proton. It uses AAHA Electron template **3.0.0**, imported from immutable commit `f76f479eaed13dc769c52fd31ad1273fe6de6f26`.
 
@@ -36,7 +36,7 @@ For installations predating the rename from `proton-calendar-aaha`, the old prof
 
 ## Build and run from source
 
-Developers need Node **24.21.0**, npm **11.19.0**, ImageMagick, Minisign, util-linux (`unshare`), `rpmbuild` (Fedora packages `rpm-build` and `libxcrypt-compat`), `flatpak` and `flatpak-builder`. Runtime pins remain Electron **44.10.1**, electron-builder **26.17.0** and @electron/fuses **2.1.3**. See [DEPENDENCIES.md](DEPENDENCIES.md) for remaining build dependency advisories.
+Developers need Node **24.23.0**, npm **11.21.3**, ImageMagick, Minisign, util-linux (`unshare`), `rpmbuild` (Fedora packages `rpm-build` and `libxcrypt-compat`), `flatpak` and `flatpak-builder`. The current source build pins Electron **45.5.0**, electron-builder **26.18.1** and @electron/fuses **2.1.3**. See [DEPENDENCIES.md](DEPENDENCIES.md) for the remaining build dependency advisory. Published v2.1.0 downloads retain their original runtime.
 
 Configure a user Flathub remote and the pinned Flatpak build dependencies:
 
@@ -58,4 +58,4 @@ Native RPM, installed AppImage, direct AppImage and development launchers requir
 
 Calendar navigation is trusted only at `https://calendar.proton.me`; authentication uses `https://account.proton.me`. Other HTTP/HTTPS/mailto links open externally. Notifications and sanitized clipboard writes require an identified Calendar origin; other permissions are denied. Notifications require the application to remain running.
 
-See [PRIVACY.md](PRIVACY.md), [SIGNING.md](SIGNING.md) and [VALIDATION.md](VALIDATION.md). Signed-in authentication, profile continuity, calendar import/export, invitation links, clipboard and notification delivery remain pending disposable-account acceptance tests. RPM and Flatpak launch and renderer sandbox checks passed under X11 and a virtual KWin Wayland compositor. Full Plasma taskbar grouping/pinning, manual dialogs, portal file access and external-link dispatch remain pending desktop acceptance; virtual compositor and historical X11 checks do not establish those results.
+See [PRIVACY.md](PRIVACY.md), [SIGNING.md](SIGNING.md) and [VALIDATION.md](VALIDATION.md). On 2026-12-01 the owner accepted Proton and KDE testing as successful for this release; detailed results for individual sign-in, calendar, portal and desktop flows were not supplied to this source record. The refreshed native and installed Flatpak launchers opened KWin windows with sandboxed renderers on a Fedora 45 KDE Wayland host, and the candidate RPM passed a disposable Fedora 45 installroot check. The Fedora 45 RPM CI workflow is configured to check package installation and structure. The validation record separates those observed checks from the owner's release acceptance.
